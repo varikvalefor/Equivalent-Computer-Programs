@@ -12,6 +12,7 @@ isPrime:
 	MUL	RCX
 	CMP	RAX,	R8
 	JG	.fanmo0
+
 	MOV	RAX,	R8
 	DIV	RCX
 	CMP	RDX,	0
