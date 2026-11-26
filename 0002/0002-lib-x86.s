@@ -1,3 +1,5 @@
+// ni'o vy. goi la .varik. cu jinvi le du'u na mutce le ka ce'u jai zilsutra
+// .i ku'i vy. kucli lo du'u xu kau frili cumki fa lo nu mutce le ka ce'u cmalu
 .intel_syntax noprefix
 .global	_start
 .text
