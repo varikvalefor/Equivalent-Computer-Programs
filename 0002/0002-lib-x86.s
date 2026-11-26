@@ -15,8 +15,8 @@ isPrime:
 
 	MOV	RAX,	R8
 	DIV	RCX
-	CMP	RDX,	0
-	JNE	.lupe
+	TEST	RDX,	RDX
+	JNZ	.lupe
 	#undef	NAMCU_R8
 
 	MOV	RAX,	0
