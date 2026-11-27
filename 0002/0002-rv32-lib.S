@@ -26,6 +26,7 @@ isPrime_lupe:
 	beqz	t1,	isPrime_fanmo0
 	addi	curTVal_t0,	curTVal_t0,	1
 	j	isPrime_lupe
+	#undef	namcu_a0
 isPrime_fanmo1:
 	mv	a0,	1
 	ret
