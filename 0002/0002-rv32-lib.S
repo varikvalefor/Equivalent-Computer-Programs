@@ -11,6 +11,8 @@ main_lupe:
 	jal	print
 	j	main_lupe
 
+	#undef	namcu_s0
+
 isPrime:
 	#define	namcu_a0	a0
 	#define	curTVal_t0	t0
