@@ -18,20 +18,22 @@ _start:
 
 isPrime:
 	#define NAMCU_R8	R8
+	#define	CABDIV_RCX	RCX
 	MOV	R8,	RAX
-	MOV	RCX,	1
+	MOV	CABDIV_RCX,	1
 .lupe:
-	INC	RCX
-	MOV	RAX,	RCX
-	MUL	RCX
+	INC	CABDIV_RCX
+	MOV	RAX,	CABDIV_RCX
+	MUL	CABDIV_RCX
 	CMP	RAX,	R8
 	JG	.fanmo0
 
 	MOV	RAX,	R8
-	DIV	RCX
+	DIV	CABDIV_RCX
 	TEST	RDX,	RDX
 	JNZ	.lupe
 	#undef	NAMCU_R8
+	#undef	CABDIV_RCX
 
 	MOV	RAX,	0
 	RET
