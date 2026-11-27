@@ -25,8 +25,8 @@ isPrime:
 	MOV	RAX,	RCX
 	MUL	RCX
 	CMP	RAX,	R8
-
 	JG	.fanmo0
+
 	MOV	RAX,	R8
 	DIV	RCX
 	TEST	RDX,	RDX
