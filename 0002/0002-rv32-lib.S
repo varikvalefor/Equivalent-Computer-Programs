@@ -17,7 +17,7 @@ isPrime:
 	#define	namcu_a0	a0
 	#define	curTVal_t0	t0
 	li	curTVal_t0,	2
-	i	t1,	1
+	li	t1,	1
 	ble	namcu_a0,	t1,	isPrime_fanmo0
 	/* DROP t1 */
 isPrime_lupe:
