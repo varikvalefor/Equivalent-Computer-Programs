@@ -12,16 +12,17 @@ main_lupe:
 	j	main_lupe
 
 isPrime:
+	#define	namcu_a0	a0
 	#define	curTVal_t0	t0
 	li	curTVal_t0,	2
 	i	t1,	1
-	ble	a0,	t1,	isPrime_fanmo0
+	ble	namcu_a0,	t1,	isPrime_fanmo0
 	/* DROP t1 */
 isPrime_lupe:
 	mul	t1,	curTVal_t0,	curTVal_t0
-	bge	t1,	a0,	isPrime_fanmo1
+	bge	t1,	namcu_a0,	isPrime_fanmo1
 
-	rem	t1,	a0,	curTVal_t0
+	rem	t1,	namcu_a0,	curTVal_t0
 	beqz	t1,	isPrime_fanmo0
 	addi	curTVal_t0,	curTVal_t0,	1
 	j	isPrime_lupe
