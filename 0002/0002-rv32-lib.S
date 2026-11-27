@@ -27,6 +27,7 @@ isPrime_lupe:
 	addi	curTVal_t0,	curTVal_t0,	1
 	j	isPrime_lupe
 	#undef	namcu_a0
+	#undef	curTVal_t0
 isPrime_fanmo1:
 	mv	a0,	1
 	ret
