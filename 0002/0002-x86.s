@@ -41,21 +41,20 @@ isPrime:
 
 print:
 	MOV	RCX,	(64 / 4)
+	MOV	R8,	RAX
 	MOV	R9, 65 - 57 - 1
 	LEA	RDI,	buf + 15
 print_lupe:
-	PUSH	RAX
-	AND	RAX,	0xF
-	MOV	RBX,	RAX
+	MOV	RBX,	R8
+	AND	RBX,	0xF
 	CMP	RBX,	10
 	SETGE	AL
 	MUL	R9	# ASCII A - ASCII 9
 	ADD	RAX,	48	# ASCII 0
 	ADD	RAX,	RBX
 	MOV BYTE	[RDI-1],	AL
-	POP	RAX
 	
-	SHR	RAX,	4
+	SHR	R8,	4
 	DEC RDI
 	LOOP	print_lupe
 
