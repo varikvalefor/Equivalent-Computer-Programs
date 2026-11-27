@@ -14,6 +14,8 @@ main_lupe:
 isPrime:
 	#define	curTVal_t0	t0
 	li	curTVal_t0,	2
+	i	t1,	1
+	ble	a0,	t1,	isPrime_fanmo0
 isPrime_lupe:
 	mul	t1,	curTVal_t0,	curTVal_t0
 	bge	t1,	a0,	isPrime_fanmo1
