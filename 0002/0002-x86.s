@@ -11,13 +11,13 @@ _start:
 
 	CMP	RAX,	1
 	JNE	_start
-	MOV RAX,	[cabna]
-	SUB RAX,	1
+	MOV	RAX,	[cabna]
+	SUB	RAX,	1
 	CALL	print
 	JMP	_start
 
 isPrime:
-	#define	NAMCU_R8	R8
+	#define NAMCU_R8	R8
 	MOV	R8,	RAX
 	MOV	RCX,	1
 .lupe:
@@ -41,45 +41,32 @@ isPrime:
 
 print:
 	MOV	RCX,	(64 / 4)
-	MOV R9, 65 - 57 - 1
+	MOV	R9, 65 - 57 - 1
+	LEA	RDI,	buf
 print_lupe:
-	PUSH	RCX
 	PUSH	RAX
-	CALL	print_0xF
-	POP RAX
-	POP RCX
-	SHL	RAX,	4
-	LOOP	print_lupe
-
-	PUSH	'\n'
-	MOV RAX,	1
-	MOV RDI,	1
-	MOV RSI,	RSP
-	MOV RDX,	1
-	SYSCALL
-	POP RAX # junk
-
-	RET
-
-print_0xF:
-	SHR RAX,	(64 - 4)
-	MOV RBX,	RAX
+	SHR	RAX,	(64 - 4)
+	MOV	RBX,	RAX
 	CMP	RBX,	10
 	SETGE	AL
 	MUL	R9	# ASCII A - ASCII 9
 	ADD	RAX,	48	# ASCII 0
 	ADD	RAX,	RBX
-
-	PUSH	RAX
-	MOV	RAX,	1 # WRITE
-	MOV RDI,	1 # STDOUT
-	MOV RSI,	RSP
-	MOV RDX,	1
-	SYSCALL
+	MOV BYTE	[RDI-1],	AL
+	POP	RAX
 	
-	POP RAX
-print_0xF_fanmo:
+	SHL	RAX,	4
+	INC RDI
+	LOOP	print_lupe
+
+	MOV	RAX,	1
+	MOV	RDI,	1
+	LEA	RSI,	buf
+	MOV	RDX,	17
+	SYSCALL
+
 	RET
 
 .data
-cabna:	.word 5
+cabna:	.quad 5
+buf: .ascii "XXXXXXXXXXXXXXXX\n"
