@@ -68,5 +68,5 @@ print_lupe:
 	RET
 
 .data
-cabna:	.quad 5
+cabna:	.quad 1
 buf: .ascii "XXXXXXXXXXXXXXXX\n"
