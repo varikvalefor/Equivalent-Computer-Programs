@@ -23,6 +23,7 @@ isPrime:
 	andi	t0,	a0,	1
 	beqz	t0,	isPrime_fanmo0
 	/* DROP t0 */
+
 	li	curTVal_t0,	1
 isPrime_lupe:
 	addi	curTVal_t0,	curTVal_t0,	2
