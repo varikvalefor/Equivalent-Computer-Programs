@@ -41,17 +41,18 @@ print:
 	#define	judri_a1	a1
 	#define	hexDiff_a2	a2
 	#define	cabna_a3	a3
+	#define	trajiDec_a4	a4
 	la	judri_a1,	buf
 	addi	judri_a1,	judri_a1,	7	# 8 - 1
 	li	hexDiff_a2,	65 - 57 - 1	# AA - A9 - 1
 	li	cabna_a3,	8
+	li	trajiDec_a4,	9
 print_lupe:
 	#define	lerfu_t1	t1
 	#define	lerfuP_t1	t1
 	andi	lerfuP_t1,	a0,	0xF
-	li	t2,	9
 
-	sgt	t2,	lerfuP_t1,	t2
+	sgt	t2,	lerfuP_t1,	trajiDec_a4
 	mul	t2,	t2,	hexDiff_a2
 	add	lerfuP_t1,	lerfuP_t1,	t2
 
