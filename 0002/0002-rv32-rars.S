@@ -47,6 +47,8 @@ print:
 	li	hexDiff_a2,	'A' - '9' - 1
 	li	trajiDec_a4,	9
 print_lupe:
+	beqz	a0,	print_lupe_sutra0
+
 	#define	lerfu_t1	t1
 	#define	lerfuP_t1	t1
 	andi	lerfuP_t1,	a0,	0xF
@@ -67,7 +69,7 @@ print_lupe_posthd:
 	#undef	hexDiff_a2
 	#undef	judri0_a3
 	#undef	trajiDec_a4
-
+print_cusku:
 	li	a7,	64
 	li	a0,	1
 	la	a1,	buf
@@ -75,6 +77,12 @@ print_lupe_posthd:
 	ecall
 
 	ret
+
+print_lupe_sutra0:
+	sb	x0,	(judri_a1)
+	addi	judri1_a1,	judri1_a1,	-1
+	bge	judri_a1,	judri0_a3,	print_lupe_sutra0
+	j	print_cusku
 
 .data
 buf:	.ascii "XXXXXXXX\n"
