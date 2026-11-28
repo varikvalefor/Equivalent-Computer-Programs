@@ -6,7 +6,7 @@
 
 _start:
 	MOV	RAX,	[cabna]
-	ADD QWORD PTR [cabna],	1
+	ADD QWORD PTR	[cabna],	1
 	CALL	isPrime
 
 	CMP	RAX,	1
