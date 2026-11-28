@@ -42,7 +42,7 @@ print:
 	#define	hexDiff_a2	a2
 	la	judri_a1,	buf
 	addi	judri_a1,	judri_a1,	7	# 8 - 1
-	li	hexDiff_a2,	7	#	65 - 57 - 1	# AA - A9 - 1
+	li	hexDiff_a2,	65 - 57 - 1	# AA - A9 - 1
 	li	a3,	8	# max
 print_lupe:
 	andi	t1,	a0,	0xF
