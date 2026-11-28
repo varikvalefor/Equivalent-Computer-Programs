@@ -20,9 +20,9 @@ isPrime:
 	ble	namcu_a0,	t0,	isPrime_fanmo0
 	li	t0,	2
 	beq	a0,	t0,	isPrime_fanmo1
-	andi	t1,	a0,	1
-	beqz	t1,	isPrime_fanmo0
-	/* DROP t1 */
+	andi	t0,	a0,	1
+	beqz	t0,	isPrime_fanmo0
+	/* DROP t0 */
 	li	curTVal_t0,	1
 isPrime_lupe:
 	addi	curTVal_t0,	curTVal_t0,	2
