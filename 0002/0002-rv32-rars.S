@@ -69,6 +69,7 @@ print_lupe:
 	#undef	judri_a1
 	#undef	hexDiff_a2
 	#undef	cabna_a3
+	#undef	trajiDec_a4
 
 	li	a7,	4
 	li	a0,	1
