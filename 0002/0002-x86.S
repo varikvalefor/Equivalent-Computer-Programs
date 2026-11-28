@@ -7,7 +7,7 @@
 _start:
 	MOV	RAX,	[cabna]
 	ADDQ	[cabna],	1
-	CALLQ	isPrime
+	CALL	isPrime
 
 	CMP	RAX,	1
 	JNE	_start
