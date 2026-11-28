@@ -70,10 +70,12 @@ print_lupe:
 	#undef	cabna_a3
 
 	li	a7,	4
-	la	a0,	buf
+	li	a0,	1
+	la	a1,	buf
+	li	a2,	8 + 1
 	ecall
 
 	ret
 
 .data
-buf:	.asciz "XXXXXXXX\n"
+buf:	.ascii "XXXXXXXX\n"
