@@ -53,11 +53,11 @@ print_lupe:
 	addi	t1,	t1,	48	# ASCII 0
 	sb	t1,	(judri_a1)
 	addi	judri_a1,	judri_a1,	-1
-	#undef	judri_a1
 	srli	a0,	a0,	4
 	addi	a3,	a3,	-1
 	bnez	a3,	print_lupe
 
+	#undef	judri_a1
 	#undef	hexDiff_a2
 
 	li	a7,	4
