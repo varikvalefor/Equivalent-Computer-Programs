@@ -53,11 +53,11 @@ print_lupe:
 	MOV	DIFF_RBX,	R8
 	AND	DIFF_RBX,	0xF
 	CMP	DIFF_RBX,	10
-	SETGE	AL
-	MUL	R9
-	ADD	RAX,	'0'
-	ADD	RAX,	DIFF_RBX
 	#undef	DIFF_RBX
+	JL	print_lupe_post_diff
+	ADD	RAX,	R9
+print_lupe_post_diff:
+	ADD	RAX,	'0'
 	MOV BYTE PTR	[RDI],	AL
 	
 	SHR	R8,	4
