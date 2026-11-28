@@ -61,4 +61,5 @@ print_lupe:
 
 	ret
 
+.data
 buf:	.byte	9
