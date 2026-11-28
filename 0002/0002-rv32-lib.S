@@ -34,5 +34,5 @@ isPrime_fanmo1:
 	li	a0,	1
 	ret
 isPrime_fanmo0:
-	mv	a0,	0
+	li	a0,	0
 	ret
