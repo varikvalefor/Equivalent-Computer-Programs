@@ -49,13 +49,15 @@ print:
 	MOV	R9, 'A' - '0' - 1
 	LEA	RDI,	buf + 15
 print_lupe:
-	MOV	RBX,	R8
-	AND	RBX,	0xF
-	CMP	RBX,	10
+	#define	DIFF_RBX	RBX
+	MOV	DIFF_RBX,	R8
+	AND	DIFF_RBX,	0xF
+	CMP	DIFF_RBX,	10
 	SETGE	AL
 	MUL	R9
 	ADD	RAX,	'0'
-	ADD	RAX,	RBX
+	ADD	RAX,	DIFF_RBX
+	#undef	DIFF_RBX
 	MOV BYTE PTR	[RDI],	AL
 	
 	SHR	R8,	4
