@@ -46,13 +46,15 @@ print:
 	li	hexDiff_a2,	65 - 57 - 1	# AA - A9 - 1
 	li	cabna_a3,	8	# max
 print_lupe:
+	#define	lerfu_t1	t1
 	andi	t1,	a0,	0xF
 	li	t2,	9
 	sgt	t2,	t1,	t2
 	mul	t2,	t2,	hexDiff_a2
 	add	t1,	t1,	t2
-	addi	t1,	t1,	48	# ASCII 0
-	sb	t1,	(judri_a1)
+	addi	lerfu_t1,	t1,	48	# ASCII 0
+	sb	lerfu_t1,	(judri_a1)
+	#undef	lerfu_t1
 	addi	judri_a1,	judri_a1,	-1
 	srli	a0,	a0,	4
 	addi	cabna_a3,	cabna_a3,	-1
