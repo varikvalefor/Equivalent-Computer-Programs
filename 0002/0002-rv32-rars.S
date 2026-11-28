@@ -54,7 +54,7 @@ print_lupe:
 	ble	lerfuP_t1,	trajiDec_a4,	print_lupe_posthd
 	add	lerfuP_t1,	lerfuP_t1,	hexDiff_a2
 print_lupe_posthd:
-	addi	lerfu_t1,	lerfuP_t1,	'0'	# ASCII 0
+	addi	lerfu_t1,	lerfuP_t1,	'0'
 	sb	lerfu_t1,	(judri_a1)
 	#undef	lerfu_t1
 	#undef	lerfuP_t1
