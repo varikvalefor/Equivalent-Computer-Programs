@@ -22,7 +22,7 @@ isPrime:
 	/* DROP t1 */
 isPrime_lupe:
 	mul	t1,	curTVal_t0,	curTVal_t0
-	bge	t1,	namcu_a0,	isPrime_fanmo1
+	bgt	t1,	namcu_a0,	isPrime_fanmo1
 
 	rem	t1,	namcu_a0,	curTVal_t0
 	beqz	t1,	isPrime_fanmo0
@@ -36,3 +36,5 @@ isPrime_fanmo1:
 isPrime_fanmo0:
 	li	a0,	0
 	ret
+
+buf:	.byte	9
