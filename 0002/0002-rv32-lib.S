@@ -59,6 +59,7 @@ print_lupe:
 	sb	lerfu_t1,	(judri_a1)
 	#undef	lerfu_t1
 	#undef	lerfuP_t1
+
 	addi	judri_a1,	judri_a1,	-1
 	srli	a0,	a0,	4
 	addi	cabna_a3,	cabna_a3,	-1
