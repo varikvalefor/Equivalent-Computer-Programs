@@ -46,7 +46,7 @@ isPrime:
 print:
 	MOV	RCX,	(64 / 4)
 	MOV	R8,	RAX
-	MOV	R9, 'A' - '0' - 1
+	MOV	R9, 'A' - '9' - 1
 	LEA	RDI,	buf + 15
 print_lupe:
 	ADD	RAX,	'0'
