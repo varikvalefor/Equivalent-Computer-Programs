@@ -6,7 +6,7 @@
 
 _start:
 	MOV	RAX,	[cabna]
-	ADDQ	[cabna],	1
+	ADD 	[cabna],	1
 	CALL	isPrime
 
 	CMP	RAX,	1
