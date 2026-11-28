@@ -70,7 +70,7 @@ print_lupe_posthd:
 	#undef	cabna_a3
 	#undef	trajiDec_a4
 
-	li	a7,	4
+	li	a7,	64
 	li	a0,	1
 	la	a1,	buf
 	li	a2,	8 + 1
