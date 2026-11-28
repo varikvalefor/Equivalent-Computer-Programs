@@ -78,7 +78,7 @@ print_cusku:
 
 print_lupe_sutra0:
 	sb	x0,	(judri_a1)
-	addi	judri1_a1,	judri1_a1,	-1
+	addi	judri_a1,	judri_a1,	-1
 	bge	judri_a1,	judri0_a3,	print_lupe_sutra0
 	j	print_cusku
 	#undef	judri_a1
