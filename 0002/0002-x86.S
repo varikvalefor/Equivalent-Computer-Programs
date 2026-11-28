@@ -23,8 +23,10 @@ isPrime:
 	JE	.fanmo0
 	CMP	RAX,	2
 	JE	.fanmo1
+	AND	AL,	1
+	JZ	.fanmo0
 	MOV	NAMCU_R8,	RAX
-	MOV	CABDIV_RCX,	2
+	MOV	CABDIV_RCX,	1
 .lupe:
 	INC	CABDIV_RCX
 	MOV	RAX,	CABDIV_RCX
