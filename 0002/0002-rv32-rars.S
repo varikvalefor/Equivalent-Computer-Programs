@@ -44,7 +44,7 @@ print:
 	#define	trajiDec_a4	a4
 	la	judri0_a3,	buf
 	addi	judri_a1,	judri0_a3,	7	# 8 - 1
-	li	hexDiff_a2,	'A' - '9' - 1	# AA - A9 - 1
+	li	hexDiff_a2,	'A' - '9' - 1
 	li	trajiDec_a4,	9
 print_lupe:
 	#define	lerfu_t1	t1
