@@ -26,7 +26,7 @@ isPrime:
 	MOV	RAX,	CABDIV_RCX
 	MUL	CABDIV_RCX
 	CMP	RAX,	R8
-	JG	.fanmo0
+	JG	.fanmo1
 
 	MOV	RAX,	R8
 	DIV	CABDIV_RCX
@@ -37,7 +37,7 @@ isPrime:
 
 	MOV	RAX,	0
 	RET
-.fanmo0:
+.fanmo1:
 	MOV	RAX,	1
 	RET
 
