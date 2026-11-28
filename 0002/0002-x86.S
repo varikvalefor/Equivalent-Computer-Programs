@@ -20,7 +20,7 @@ isPrime:
 	#define NAMCU_R8	R8
 	#define	CABDIV_RCX	RCX
 	CMP	RAX,	1
-	JE	.fanmo0
+	JLE	.fanmo0
 	CMP	RAX,	2
 	JE	.fanmo1
 	AND	AL,	1
