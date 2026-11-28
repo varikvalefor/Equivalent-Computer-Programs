@@ -44,7 +44,7 @@ print:
 	la	judri_a1,	buf
 	addi	judri_a1,	judri_a1,	7	# 8 - 1
 	li	hexDiff_a2,	65 - 57 - 1	# AA - A9 - 1
-	li	cabna_a3,	8	# max
+	li	cabna_a3,	8
 print_lupe:
 	#define	lerfu_t1	t1
 	#define	lerfuP_t1	t1
