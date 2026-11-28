@@ -19,6 +19,8 @@ _start:
 isPrime:
 	#define NAMCU_R8	R8
 	#define	CABDIV_RCX	RCX
+	CMP	RAX,	1
+	JE	.fanmo0
 	MOV	R8,	RAX
 	MOV	CABDIV_RCX,	1
 .lupe:
@@ -34,7 +36,7 @@ isPrime:
 	JNZ	.lupe
 	#undef	NAMCU_R8
 	#undef	CABDIV_RCX
-
+.fanmo0:
 	MOV	RAX,	0
 	RET
 .fanmo1:
