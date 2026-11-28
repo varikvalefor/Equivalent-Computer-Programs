@@ -49,6 +49,7 @@ print:
 	MOV	R9, 'A' - '0' - 1
 	LEA	RDI,	buf + 15
 print_lupe:
+	ADD	RAX,	'0'
 	#define	DIFF_RBX	RBX
 	MOV	DIFF_RBX,	R8
 	AND	DIFF_RBX,	0xF
@@ -57,7 +58,6 @@ print_lupe:
 	JL	print_lupe_post_diff
 	ADD	RAX,	R9
 print_lupe_post_diff:
-	ADD	RAX,	'0'
 	MOV BYTE PTR	[RDI],	AL
 	
 	SHR	R8,	4
