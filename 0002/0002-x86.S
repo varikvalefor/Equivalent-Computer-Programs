@@ -54,7 +54,7 @@ print_lupe:
 	CMP	RBX,	10
 	SETGE	AL
 	MUL	R9	# ASCII A - ASCII 9
-	ADD	RAX,	'0'	# ASCII 0
+	ADD	RAX,	'0'
 	ADD	RAX,	RBX
 	MOV BYTE PTR	[RDI],	AL
 	
