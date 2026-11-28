@@ -64,11 +64,9 @@ print_lupe_posthd:
 	addi	judri_a1,	judri_a1,	-1
 	srli	a0,	a0,	4
 	bge	judri_a1,	judri0_a3,	print_lupe
-
-	#undef	judri_a1
 	#undef	hexDiff_a2
-	#undef	judri0_a3
 	#undef	trajiDec_a4
+
 print_cusku:
 	li	a7,	64
 	li	a0,	1
@@ -83,6 +81,8 @@ print_lupe_sutra0:
 	addi	judri1_a1,	judri1_a1,	-1
 	bge	judri_a1,	judri0_a3,	print_lupe_sutra0
 	j	print_cusku
+	#undef	judri_a1
+	#undef	judri0_a3
 
 .data
 buf:	.ascii "XXXXXXXX\n"
