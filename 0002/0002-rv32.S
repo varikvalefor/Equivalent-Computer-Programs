@@ -15,7 +15,6 @@ main_lupe:
 
 isPrime:
 	#define	namcu_a0	a0
-	#define	curTVal_t0	t0
 	li	t0,	1
 	ble	namcu_a0,	t0,	isPrime_fanmo0
 	li	t0,	2
@@ -24,6 +23,7 @@ isPrime:
 	beqz	t0,	isPrime_fanmo0
 	/* DROP t0 */
 
+	#define	curTVal_t0	t0
 	li	curTVal_t0,	1
 isPrime_lupe:
 	addi	curTVal_t0,	curTVal_t0,	2
