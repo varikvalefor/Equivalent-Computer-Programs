@@ -50,9 +50,11 @@ print_lupe:
 	#define	lerfuP_t1	t1
 	andi	lerfuP_t1,	a0,	0xF
 	li	t2,	9
+
 	sgt	t2,	lerfuP_t1,	t2
 	mul	t2,	t2,	hexDiff_a2
 	add	lerfuP_t1,	lerfuP_t1,	t2
+
 	addi	lerfu_t1,	lerfuP_t1,	48	# ASCII 0
 	sb	lerfu_t1,	(judri_a1)
 	#undef	lerfu_t1
