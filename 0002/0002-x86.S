@@ -64,7 +64,7 @@ print_lupe_post_diff:
 	MOV BYTE PTR	[RDI],	AL
 	
 	SHR	R8,	4
-	DEC RDI
+	DEC	RDI
 	LOOP	print_lupe
 
 	MOV	RAX,	1
