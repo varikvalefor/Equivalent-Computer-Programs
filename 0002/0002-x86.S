@@ -21,8 +21,10 @@ isPrime:
 	#define	CABDIV_RCX	RCX
 	CMP	RAX,	1
 	JE	.fanmo0
+	CMP	RAX,	2
+	JE	.fanmo1
 	MOV	NAMCU_R8,	RAX
-	MOV	CABDIV_RCX,	1
+	MOV	CABDIV_RCX,	2
 .lupe:
 	INC	CABDIV_RCX
 	MOV	RAX,	CABDIV_RCX
