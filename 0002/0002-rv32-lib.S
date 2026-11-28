@@ -31,7 +31,7 @@ isPrime_lupe:
 	#undef	namcu_a0
 	#undef	curTVal_t0
 isPrime_fanmo1:
-	mv	a0,	1
+	li	a0,	1
 	ret
 isPrime_fanmo0:
 	mv	a0,	0
