@@ -40,12 +40,11 @@ isPrime_fanmo0:
 print:
 	#define	judri_a1	a1
 	#define	hexDiff_a2	a2
-	#define	cabna_a3	a3
+	#define	judri0_a3	a3
 	#define	trajiDec_a4	a4
-	la	judri_a1,	buf
-	addi	judri_a1,	judri_a1,	7	# 8 - 1
+	la	judri0_a3,	buf
+	addi	judri_a1,	judri0_a3,	7	# 8 - 1
 	li	hexDiff_a2,	65 - 57 - 1	# AA - A9 - 1
-	li	cabna_a3,	8
 	li	trajiDec_a4,	9
 print_lupe:
 	#define	lerfu_t1	t1
@@ -62,12 +61,11 @@ print_lupe_posthd:
 
 	addi	judri_a1,	judri_a1,	-1
 	srli	a0,	a0,	4
-	addi	cabna_a3,	cabna_a3,	-1
-	bnez	cabna_a3,	print_lupe
+	bge	judri_a1,	judri0_a3,	print_lupe
 
 	#undef	judri_a1
 	#undef	hexDiff_a2
-	#undef	cabna_a3
+	#undef	judri0_a3
 	#undef	trajiDec_a4
 
 	li	a7,	64
