@@ -39,7 +39,7 @@ isPrime_fanmo0:
 
 print:
 	#define	judri_a1	a1
-	la	judri_a1,	buf	# addr
+	la	judri_a1,	buf
 	addi	judri_a1,	judri_a1,	7	# 8 - 1
 	li	a2,	7	#	65 - 57 - 1	# AA - A9 - 1
 	li	a3,	8	# max
