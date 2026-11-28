@@ -6,7 +6,7 @@
 
 _start:
 	MOV	RAX,	[cabna]
-	ADD 	[cabna],	1
+	ADD QWORD PTR [cabna],	1
 	CALL	isPrime
 
 	CMP	RAX,	1
@@ -56,7 +56,7 @@ print_lupe:
 	MUL	R9	# ASCII A - ASCII 9
 	ADD	RAX,	48	# ASCII 0
 	ADD	RAX,	RBX
-	MOV BYTE	[RDI-1],	AL
+	MOV BYTE PTR	[RDI-1],	AL
 	
 	SHR	R8,	4
 	DEC RDI
