@@ -30,6 +30,8 @@ isPrime:
 	CMP	RAX,	NAMCU_R8
 	JG	.fanmo1
 
+	/* DROP RAX */
+
 	MOV	RAX,	NAMCU_R8
 	DIV	CABDIV_RCX
 	TEST	RDX,	RDX
