@@ -46,14 +46,13 @@ isPrime:
 print:
 	MOV	RCX,	(64 / 4)
 	MOV	R8,	RAX
-	MOV	R9, 'A' - '9' - 1
 	LEA	RDI,	buf + 15
 print_lupe:
 	MOV	RAX,	R8
 	AND	RAX,	0xF
 	CMP	RAX,	10
 	JL	print_lupe_post_diff
-	ADD	RAX,	R9
+	ADD	RAX,	'A' - '9' - 1
 print_lupe_post_diff:
 	ADD	RAX,	'0'
 	MOV BYTE PTR	[RDI],	AL
