@@ -38,8 +38,9 @@ isPrime_fanmo0:
 	ret
 
 print:
-	la	a1,	buf	# addr
-	addi	a1,	a1,	7	# 8 - 1
+	#define	judri_a1	a1
+	la	judri_a1,	buf	# addr
+	addi	judri_a1,	judri_a1,	7	# 8 - 1
 	li	a2,	7	#	65 - 57 - 1	# AA - A9 - 1
 	li	a3,	8	# max
 print_lupe:
@@ -49,8 +50,9 @@ print_lupe:
 	mul	t2,	t2,	a2
 	add	t1,	t1,	t2
 	addi	t1,	t1,	48	# ASCII 0
-	sb	t1,	(a1)
-	addi	a1,	a1,	-1
+	sb	t1,	(judri_a1)
+	addi	judri_a1,	judri_a1,	-1
+	#undef	judri_a1
 	srli	a0,	a0,	4
 	addi	a3,	a3,	-1
 	bnez	a3,	print_lupe
