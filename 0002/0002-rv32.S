@@ -16,7 +16,7 @@ main_lupe:
 isPrime:
 	#define	namcu_a0	a0
 	li	t0,	1
-	ble	namcu_a0,	t0,	isPrime_fanmo0
+	bleu	namcu_a0,	t0,	isPrime_fanmo0
 	li	t0,	2
 	beq	namcu_a0,	t0,	isPrime_fanmo1
 	andi	t0,	namcu_a0,	1
@@ -28,9 +28,9 @@ isPrime:
 isPrime_lupe:
 	addi	curTVal_t0,	curTVal_t0,	2
 	mul	t1,	curTVal_t0,	curTVal_t0
-	bgt	t1,	namcu_a0,	isPrime_fanmo1
+	bgtu	t1,	namcu_a0,	isPrime_fanmo1
 
-	rem	t1,	namcu_a0,	curTVal_t0
+	remu	t1,	namcu_a0,	curTVal_t0
 	beqz	t1,	isPrime_fanmo0
 	j	isPrime_lupe
 	#undef	namcu_a0
