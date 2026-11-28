@@ -65,7 +65,7 @@ print_lupe:
 	MOV	RAX,	1
 	MOV	RDI,	1
 	LEA	RSI,	buf
-	MOV	RDX,	16 + 1
+	MOV	RDX,	(64 / 4) + 1
 	SYSCALL
 
 	RET
