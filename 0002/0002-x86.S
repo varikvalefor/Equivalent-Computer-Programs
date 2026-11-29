@@ -59,9 +59,8 @@ print_lupe:
 	JNZ	print_lupe_cont
 
 	MOV	RAX,	1
+	MOV	RSI,	RDI
 	MOV	RDI,	1
-	LEA	RSI,	buf
-	ADD	RSI,	RCX
 	MOV	RDX,	20 + 1
 	SUB	RDX,	RCX
 	SYSCALL
