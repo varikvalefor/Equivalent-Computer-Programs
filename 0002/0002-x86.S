@@ -11,8 +11,7 @@ _start:
 
 	CMP	RAX,	1
 	JNE	_start
-	MOV	RAX,	[cabna]
-	SUB	RAX,	1
+	MOV	RAX,	R8
 	CALL	print
 	JMP	_start
 
