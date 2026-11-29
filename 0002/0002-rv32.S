@@ -44,49 +44,32 @@ isPrime_fanmo0:
 
 print:
 	#define	judri_a1	a1
+	#define	tedilcu_a2	a2
 	#define	judri0_a3	a3
-	#define	trajiDec_a4	a4
+	#define	LEN32	9	// log(2^32) / log(10)
 	la	judri0_a3,	buf
-	addi	judri_a1,	judri0_a3,	8 - 1
-	li	trajiDec_a4,	9
+	li	tedilcu_a2,	10
+	addi	judri_a1,	judri0_a3,	LEN32
+
+	beqz	a0,	print_cusku
 print_lupe:
-	beqz	a0,	print_lupe_sutra0
-
-	#define	lerfu_t1	t1
-	#define	lerfuP_t1	t1
-	andi	lerfuP_t1,	a0,	0xF
-
-	ble	lerfuP_t1,	trajiDec_a4,	print_lupe_posthd
-	addi	lerfuP_t1,	lerfuP_t1,	'A' - '9' - 1
-print_lupe_posthd:
-	addi	lerfu_t1,	lerfuP_t1,	'0'
-	sb	lerfu_t1,	(judri_a1)
-	#undef	lerfu_t1
-	#undef	lerfuP_t1
-
 	addi	judri_a1,	judri_a1,	-1
-	srli	a0,	a0,	4
-	bge	judri_a1,	judri0_a3,	print_lupe
-	#undef	trajiDec_a4
 
+	remu	t0,	a0,	tedilcu_a2
+	addi	t0,	t0,	'0'
+	sb	t0,	(judri_a1)
+
+	divu	a0,	a0,	tedilcu_a2
+
+	bnez	a0,	print_lupe
 print_cusku:
-	li	a7,	64
 	li	a0,	1
-	la	a1,	buf
-	li	a2,	8 + 1
+	li	a7,	64
+	addi	t0,	judri0_a3,	LEN32 + 1
+	sub	a2,	t0,	judri_a1
 	ecall
 
 	ret
-
-print_lupe_sutra0:
-	li	t0,	'0'
-0:
-	sb	t0,	(judri_a1)
-	addi	judri_a1,	judri_a1,	-1
-	bge	judri_a1,	judri0_a3,	0b
-	j	print_cusku
-	#undef	judri_a1
-	#undef	judri0_a3
 
 .data
 buf:	.ascii "XXXXXXXX\n"
