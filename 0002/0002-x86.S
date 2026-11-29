@@ -50,8 +50,9 @@ isPrime:
 	RET
 
 print:
-	MOV	RCX,	20 // log(2^64) / log(10)
-	LEA	RDI,	buf + 20
+	#define	LOG2P64DIV10	20	// log(2^64) / log(10)
+	MOV	RCX,	LOG2P64DIV10
+	LEA	RDI,	buf + LOG2P64DIV10
 	MOV	R8,	10
 
 	// .i li no frica ni'i zo'e joi le su'u zo'oi .0. jai sarcu
@@ -71,11 +72,12 @@ print_cusku:
 	MOV	RAX,	1
 	MOV	RSI,	RDI
 	MOV	RDI,	RAX
-	MOV	RDX,	20 + 1
+	MOV	RDX,	LOG2P64DIV10 + 1
 	SUB	RDX,	RCX
 	SYSCALL
 
 	RET
+	#undef	LOG2P64DIV10
 
 .data
 cabna:	.quad 1
