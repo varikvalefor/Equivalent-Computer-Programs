@@ -50,43 +50,33 @@ isPrime:
 	RET
 
 print:
-	MOV	RCX,	(64 / 4)
-	MOV	R8,	RAX
-	LEA	RDI,	buf + 15
+	MOV	RCX,	20 // log(2^64) / log(10)
+	LEA	RDI,	buf + 20
+	MOV	R8,	10
 print_lupe:
-	TEST	R8,	R8
-	JZ	print_sutra0
 
-	MOV	RAX,	R8
-	AND	RAX,	0xF
-	CMP	RAX,	10
-	JL	print_lupe_post_diff
-	ADD	RAX,	'A' - '9' - 1
-print_lupe_post_diff:
-	ADD	RAX,	'0'
-	MOV BYTE PTR	[RDI],	AL
-	
-	SHR	R8,	4
-	DEC	RDI
+	TEST	RAX,	RAX
+	JNZ	print_lupe_cont
 
-	LOOP	print_lupe
-
-print_cusku:
 	MOV	RAX,	1
 	MOV	RDI,	1
 	LEA	RSI,	buf
-	MOV	RDX,	(64 / 4) + 1
+	ADD	RSI,	RCX
+	MOV	RDX,	20 + 1
+	SUB	RDX,	RCX
 	SYSCALL
 
 	RET
 
-print_sutra0:
-	MOV BYTE PTR	[RDI],	'0'
+print_lupe_cont:
 	DEC	RDI
-	LOOP	print_sutra0
-
-	JMP	print_cusku
+	MOV	RDX,	0
+	MOV	RBX,	10
+	DIV	RBX
+	ADD	RDX,	'0'
+	MOV BYTE PTR	[RDI],	DL
+	LOOP	print_lupe
 
 .data
 cabna:	.quad 1
-buf: .ascii "XXXXXXXXXXXXXXXX\n"
+buf: .ascii "XXXXXXXXXXXXXXXXXXXX\n"
