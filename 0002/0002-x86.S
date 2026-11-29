@@ -70,7 +70,7 @@ print_lupe_doit:
 print_cusku:
 	MOV	RAX,	1
 	MOV	RSI,	RDI
-	MOV	RDI,	1
+	MOV	RDI,	RAX
 	MOV	RDX,	20 + 1
 	SUB	RDX,	RCX
 	SYSCALL
