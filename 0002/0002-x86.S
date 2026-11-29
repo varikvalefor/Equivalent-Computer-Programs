@@ -55,8 +55,15 @@ print:
 	MOV	R8,	10
 print_lupe:
 	TEST	RAX,	RAX
-	JNZ	print_lupe_cont
+	JZ	print_cusku
 
+	DEC	RDI
+	MOV	RDX,	0
+	DIV	R8
+	ADD	RDX,	'0'
+	MOV BYTE PTR	[RDI],	DL
+	LOOP	print_lupe
+print_cusku:
 	MOV	RAX,	1
 	MOV	RSI,	RDI
 	MOV	RDI,	1
@@ -65,14 +72,6 @@ print_lupe:
 	SYSCALL
 
 	RET
-
-print_lupe_cont:
-	DEC	RDI
-	MOV	RDX,	0
-	DIV	R8
-	ADD	RDX,	'0'
-	MOV BYTE PTR	[RDI],	DL
-	LOOP	print_lupe
 
 .data
 cabna:	.quad 1
