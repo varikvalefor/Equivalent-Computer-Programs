@@ -64,11 +64,10 @@ print_lupe_post_diff:
 	MOV BYTE PTR	[RDI],	AL
 	
 	SHR	R8,	4
+	DEC	RDI
 
 	TEST	R8,	R8
 	JZ	print_sutra0
-
-	DEC	RDI
 
 	LOOP	print_lupe
 
@@ -82,9 +81,11 @@ print_cusku:
 	RET
 
 print_sutra0:
-	DEC	RDI
+	DEC	RCX
+print_sutra0_l:
 	MOV BYTE PTR	[RDI],	'0'
-	LOOP	print_sutra0
+	DEC	RDI
+	LOOP	print_sutra0_l
 
 	JMP	print_cusku
 
