@@ -23,9 +23,9 @@ isPrime:
 	JLE	.fanmo0
 	CMP	RAX,	2
 	JE	.fanmo1
+	MOV	NAMCU_R8,	RAX
 	AND	AL,	1
 	JZ	.fanmo0
-	MOV	NAMCU_R8,	RAX
 	MOV	CABDIV_RCX,	1
 .lupe:
 	ADD	CABDIV_RCX,	2
