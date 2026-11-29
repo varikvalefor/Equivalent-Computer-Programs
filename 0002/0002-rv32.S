@@ -59,7 +59,7 @@ print_lupe:
 	andi	lerfuP_t1,	a0,	0xF
 
 	ble	lerfuP_t1,	trajiDec_a4,	print_lupe_posthd
-	add	lerfuP_t1,	lerfuP_t1,	hexDiff_a2
+	addi	lerfuP_t1,	lerfuP_t1,	'A' - '9' - 1
 print_lupe_posthd:
 	addi	lerfu_t1,	lerfuP_t1,	'0'
 	sb	lerfu_t1,	(judri_a1)
