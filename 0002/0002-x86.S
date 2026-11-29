@@ -58,7 +58,7 @@ print_lupe:
 	JZ	print_cusku
 
 	DEC	RDI
-	MOV	RDX,	0
+	XOR	RDX,	RDX
 	DIV	R8
 	ADD	RDX,	'0'
 	MOV BYTE PTR	[RDI],	DL
