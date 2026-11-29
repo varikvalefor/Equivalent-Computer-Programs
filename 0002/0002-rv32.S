@@ -44,7 +44,6 @@ isPrime_fanmo0:
 
 print:
 	#define	judri_a1	a1
-	#define	hexDiff_a2	a2
 	#define	judri0_a3	a3
 	#define	trajiDec_a4	a4
 	la	judri0_a3,	buf
@@ -68,7 +67,6 @@ print_lupe_posthd:
 	addi	judri_a1,	judri_a1,	-1
 	srli	a0,	a0,	4
 	bge	judri_a1,	judri0_a3,	print_lupe
-	#undef	hexDiff_a2
 	#undef	trajiDec_a4
 
 print_cusku:
