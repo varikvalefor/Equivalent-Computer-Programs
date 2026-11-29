@@ -53,10 +53,14 @@ print:
 	MOV	RCX,	20 // log(2^64) / log(10)
 	LEA	RDI,	buf + 20
 	MOV	R8,	10
+
+	// .i li no frica ni'i zo'e joi le su'u zo'oi .0. jai sarcu
+	TEST	RAX,	RAX
+	JZ	print_lupe_doit
 print_lupe:
 	TEST	RAX,	RAX
 	JZ	print_cusku
-
+print_lupe_doit:
 	DEC	RDI
 	XOR	RDX,	RDX
 	DIV	R8
