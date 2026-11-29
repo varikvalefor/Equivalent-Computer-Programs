@@ -54,6 +54,9 @@ print:
 	MOV	R8,	RAX
 	LEA	RDI,	buf + 15
 print_lupe:
+	TEST	R8,	R8
+	JZ	print_sutra0
+
 	MOV	RAX,	R8
 	AND	RAX,	0xF
 	CMP	RAX,	10
@@ -65,9 +68,6 @@ print_lupe_post_diff:
 	
 	SHR	R8,	4
 	DEC	RDI
-
-	TEST	R8,	R8
-	JZ	print_sutra0
 
 	LOOP	print_lupe
 
@@ -81,11 +81,9 @@ print_cusku:
 	RET
 
 print_sutra0:
-	DEC	RCX
-print_sutra0_l:
 	MOV BYTE PTR	[RDI],	'0'
 	DEC	RDI
-	LOOP	print_sutra0_l
+	LOOP	print_sutra0
 
 	JMP	print_cusku
 
