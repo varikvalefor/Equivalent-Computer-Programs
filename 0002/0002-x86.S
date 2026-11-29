@@ -65,8 +65,13 @@ print_lupe_post_diff:
 	
 	SHR	R8,	4
 	DEC	RDI
+
+	TEST	R8,	R8
+	JZ	print_sutra0
+
 	LOOP	print_lupe
 
+print_cusku:
 	MOV	RAX,	1
 	MOV	RDI,	1
 	LEA	RSI,	buf
@@ -74,6 +79,13 @@ print_lupe_post_diff:
 	SYSCALL
 
 	RET
+
+print_sutra0:
+	MOV BYTE PTR	[RDI+1],	'0'
+	DEC	RDI
+	LOOP	print_sutra0
+
+	JMP	print_cusku
 
 .data
 cabna:	.quad 1
