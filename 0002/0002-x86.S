@@ -71,8 +71,7 @@ print_lupe:
 print_lupe_cont:
 	DEC	RDI
 	MOV	RDX,	0
-	MOV	RBX,	10
-	DIV	RBX
+	DIV	R8
 	ADD	RDX,	'0'
 	MOV BYTE PTR	[RDI],	DL
 	LOOP	print_lupe
