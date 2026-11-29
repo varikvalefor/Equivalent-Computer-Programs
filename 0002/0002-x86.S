@@ -9,8 +9,8 @@ _start:
 	ADD QWORD PTR	[cabna],	1
 	CALL	isPrime
 
-	CMP	RAX,	1
-	JNE	_start
+	TEST	AL,	AL
+	JZ	_start
 	MOV	RAX,	[cabna]
 	DEC	RAX
 	CALL	print
