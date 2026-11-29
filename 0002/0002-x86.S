@@ -82,8 +82,8 @@ print_cusku:
 	RET
 
 print_sutra0:
-	MOV BYTE PTR	[RDI],	'0'
 	DEC	RDI
+	MOV BYTE PTR	[RDI],	'0'
 	LOOP	print_sutra0
 
 	JMP	print_cusku
