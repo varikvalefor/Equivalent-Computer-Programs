@@ -54,7 +54,6 @@ print:
 	LEA	RDI,	buf + 20
 	MOV	R8,	10
 print_lupe:
-
 	TEST	RAX,	RAX
 	JNZ	print_lupe_cont
 
