@@ -102,12 +102,11 @@ sqrt_lupe:
 	DIV	TEFRINU_R10
 	MUL	RAX
 	CMP	RAX,	NAMCU_R11
-	JG	sqrt_lupe_zm
 	POP	RAX
+	JG	sqrt_lupe_zm
 	MOV	R8,	RAX
 	JMP	sqrt_lupe
 sqrt_lupe_zm:
-	POP	RAX
 	MOV	R9,	RAX
 	JMP	sqrt_lupe
 
