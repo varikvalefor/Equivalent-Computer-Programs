@@ -87,7 +87,7 @@ sqrt:
 	XOR	R8,	R8
 	MOV	R9,	RAX
 	#define	TEFRINU_R10	R10
-	MOV	R10,	2
+	MOV	TEFRINU_R10,	2
 	#define	NAMCU_R11	R11
 	MOV	NAMCU_R11,	R9
 sqrt_lupe:
