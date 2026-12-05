@@ -85,7 +85,6 @@ print_cusku:
 
 sqrt:
 	XOR	R8,	R8
-	
 	MOV	R9,	RAX
 	#define	TEFRINU_R10	R10
 	MOV	R10,	2
