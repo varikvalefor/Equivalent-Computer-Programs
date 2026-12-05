@@ -26,10 +26,6 @@ isPrime:
 	MOV	NAMCU_R8,	RAX
 	AND	AL,	1
 	JZ	.fanmo0
-
-	CALL	sqrt
-	MOV	R9,	RAX
-
 	MOV	CABDIV_RCX,	1
 .lupe:
 	ADD	CABDIV_RCX,	2
@@ -82,38 +78,6 @@ print_cusku:
 
 	RET
 	#undef	LOG2P64DIV10
-
-sqrt:
-	XOR	R8,	R8
-	MOV	R9,	RAX
-	#define	TEFRINU_R10	R10
-	MOV	TEFRINU_R10,	2
-	#define	NAMCU_R11	R11
-	MOV	NAMCU_R11,	R9
-sqrt_lupe:
-	MOV	RAX,	R9
-	SUB	RAX,	R8
-	CMP	RAX,	1
-	JLE	sqrt_fanmo
-
-	XOR	RDX,	RDX
-	MOV	RAX,	R8
-	ADD	RAX,	R9
-	DIV	TEFRINU_R10
-	MUL	RAX
-	CMP	RAX,	NAMCU_R11
-	POP	RAX
-	JG	sqrt_lupe_zm
-	MOV	R8,	RAX
-	JMP	sqrt_lupe
-sqrt_lupe_zm:
-	MOV	R9,	RAX
-	JMP	sqrt_lupe
-
-sqrt_fanmo:
-	MOV	RAX,	R9
-	RET
-
 .data
 cabna:	.quad 1
 buf: .ascii "XXXXXXXXXXXXXXXXXXXX\n"
