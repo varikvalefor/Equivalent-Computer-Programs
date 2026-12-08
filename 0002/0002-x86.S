@@ -63,7 +63,7 @@ print_lupe:
 print_lupe_doit:
 	XOR	RDX,	RDX
 	DIV	R8
-	ADD	RDX,	'0'
+	ADD	DL,	'0'
 	MOV BYTE PTR	[RDI + RCX - 1],	DL
 	LOOP	print_lupe
 print_cusku:
