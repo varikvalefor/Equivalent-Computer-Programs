@@ -52,7 +52,7 @@ isPrime:
 print:
 	#define	LOG2P64DIV10	20	// log(2^64) / log(10)
 	MOV	RCX,	LOG2P64DIV10
-	LEA	RDI,	buf + LOG2P64DIV10
+	LEA	RDI,	buf
 	MOV	R8,	10
 
 	// .i li no frica ni'i zo'e joi le su'u zo'oi .0. jai sarcu
@@ -62,15 +62,15 @@ print_lupe:
 	TEST	RAX,	RAX
 	JZ	print_cusku
 print_lupe_doit:
-	DEC	RDI
 	XOR	RDX,	RDX
 	DIV	R8
 	ADD	RDX,	'0'
-	MOV BYTE PTR	[RDI],	DL
+	MOV BYTE PTR	[RDI + RCX - 1],	DL
 	LOOP	print_lupe
 print_cusku:
 	MOV	RAX,	1
 	MOV	RSI,	RDI
+	ADD	RSI,	RCX
 	MOV	RDI,	RAX
 	MOV	RDX,	LOG2P64DIV10 + 1
 	SUB	RDX,	RCX
