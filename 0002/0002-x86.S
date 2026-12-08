@@ -56,9 +56,7 @@ print:
 	MOV	R8,	10
 
 	// .i li no frica ni'i zo'e joi le su'u zo'oi .0. jai sarcu
-	TEST	RAX,	RAX
-	JZ	print_lupe_doit
-	JNZ	print_lupe_doit
+	JMP	print_lupe_doit
 print_lupe:
 	TEST	RAX,	RAX
 	JZ	print_cusku
