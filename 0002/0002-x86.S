@@ -43,7 +43,7 @@ isPrime:
 	#undef	NAMCU_R8
 	#undef	CABDIV_RCX
 .fanmo0:
-	MOV	RAX,	RDX
+	XOR	RAX,	RAX
 	RET
 .fanmo1:
 	MOV	RAX,	1
